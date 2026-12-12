@@ -1,0 +1,1 @@
+Expo Go ekran goruntulerini (en az 3) bu klasore koy ve bu dosyayi sil.
