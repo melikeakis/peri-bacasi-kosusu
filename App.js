@@ -364,6 +364,21 @@ function release() {
 window.addEventListener('pointerup', release);
 window.addEventListener('pointercancel', release);
 
+window.addEventListener('keydown', function (e){
+  if ((e.code === 'ArrowUp' || e.code === 'ArrowRight' || e.code === 'Space') && !e.repeat) {
+    if (state !== 'play' || holding) return;
+    e.preventDefault();
+    holding = true; holdStart = player.f; latch = true;
+  }
+});
+
+window.addEventListener('keyup', function (e){
+  if (e.code === 'ArrowUp' || e.code === 'ArrowRight' || e.code === 'Space') {
+    e.preventDefault();
+    release();
+  }
+});
+
 document.getElementById('playBtn').addEventListener('click', startGame);
 document.getElementById('boardBtn').addEventListener('click', function () { lastSaved = null; showBoard(); });
 document.getElementById('saveBtn').addEventListener('click', saveScore);
